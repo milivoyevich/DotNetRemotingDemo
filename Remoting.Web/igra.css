@@ -1,0 +1,51 @@
+﻿:root {
+    --pozadina: #ece5d8; --okvir: #4a3426; --zleb: #35241a; --tekst: #2f2119;
+    --plocica: #f6dfae; --na-mestu: #d9a441; --greska: #a3271b;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0; background: var(--pozadina); color: var(--tekst);
+    font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+main { width: min(100% - 32px, 100vh - 210px, 680px); min-width: 288px; margin: 0 auto; padding: 20px 0; }
+h1 { margin: 0 0 8px; font-size: 28px; }
+.komande { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; }
+#potezi { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+select, .komande button {
+    min-height: 44px; padding: 0 12px; border: 1px solid var(--okvir); border-radius: 6px;
+    background: #fff; color: inherit; font: inherit; cursor: pointer;
+}
+.komande button { background: var(--okvir); color: #fff; font-weight: 600; }
+.komande button:hover { background: var(--zleb); }
+:focus-visible { outline: 3px solid #1f6fb5; outline-offset: 2px; }
+
+#tabla {
+    position: relative; aspect-ratio: 1; border: 8px solid var(--okvir);
+    border-radius: 10px; background: var(--zleb); touch-action: manipulation;
+}
+.plocica {
+    position: absolute; top: 0; left: 0; padding: 0; border-radius: 12%;
+    background: var(--plocica); color: var(--tekst);
+    font: 700 1em/1 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    cursor: pointer; transition: transform .12s ease-out;
+    border: 1px solid var(--zleb); background-clip: padding-box;
+}
+.plocica.na-mestu { background-color: var(--na-mestu); }
+.plocica:focus-visible { z-index: 1; outline-offset: -4px; }
+.slozena .plocica { cursor: default; }
+#poruka { min-height: 24px; margin: 14px 0 0; }
+#poruka.greska { color: var(--greska); }
+#poruka.pobeda { font-weight: 700; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .plocica { transition: none; } }
+
+/* Telefon polozen: tabla levo u punoj visini, komande desno. */
+@media (orientation: landscape) and (max-height: 560px) {
+    main {
+        width: auto; padding: 12px 16px; display: grid; column-gap: 24px;
+        grid-template-columns: min(100vh - 24px, 60vw) 1fr; grid-template-rows: auto auto 1fr;
+    }
+    #tabla { grid-column: 1; grid-row: 1 / 4; align-self: start; }
+    h1, .komande, #poruka { grid-column: 2; }
+    #potezi { margin-left: 0; }
+}

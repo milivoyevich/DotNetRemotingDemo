@@ -1,0 +1,43 @@
+@use "sass:map";
+
+// Boje obe teme. Svaka tema mora da ima iste kljuceve.
+$teme: (
+  svetla: (
+    pozadina: #ece5d8,
+    povrsina: #ffffff,
+    tekst: #2f2119,
+    ivica: #4a3426,
+    okvir: #4a3426,
+    zleb: #35241a,
+    dugme: #4a3426,
+    dugme-tekst: #ffffff,
+    plocica: #f6dfae,
+    plocica-tekst: #2f2119,
+    na-mestu: #d9a441,
+    na-mestu-tekst: #2f2119,
+    fokus: #1f6fb5,
+    greska: #a3271b,
+  ),
+  tamna: (
+    pozadina: #171a21,
+    povrsina: #232833,
+    tekst: #e9e4d8,
+    ivica: #59616f,
+    okvir: #353c4a,
+    zleb: #0e1015,
+    dugme: #d9a441,
+    dugme-tekst: #21180a,
+    plocica: #465066,
+    plocica-tekst: #f4f1ea,
+    na-mestu: #d9a441,
+    na-mestu-tekst: #21180a,
+    fokus: #7db8f0,
+    greska: #ff9c8c,
+  ),
+);
+
+@mixin promenljive($tema) {
+  @each $naziv, $boja in map.get($teme, $tema) {
+    --#{$naziv}: #{$boja};
+  }
+}

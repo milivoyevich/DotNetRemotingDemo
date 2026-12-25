@@ -1,0 +1,75 @@
+/*! Generisano iz frontend/src/igra.scss. Ne menjati rucno; pokrenuti "npm run build". */
+@use 'teme';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    @include teme.promenljive(svetla);
+
+    &[data-tema='tamna'] {
+      color-scheme: dark;
+      @include teme.promenljive(tamna);
+    }
+  }
+
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-fokus;
+  }
+}
+
+@layer components {
+  .kontrola {
+    @apply min-h-[44px] cursor-pointer rounded-md border border-ivica bg-povrsina px-3 text-tekst;
+
+    &.glavna {
+      @apply border-dugme bg-dugme font-semibold text-dugme-tekst hover:opacity-90;
+    }
+  }
+
+  .tabla {
+    @apply relative aspect-square touch-manipulation rounded-[10px] border-8 border-okvir bg-zleb;
+
+    &.slozena .plocica {
+      cursor: default;
+    }
+  }
+
+  .plocica {
+    @apply absolute left-0 top-0 cursor-pointer rounded-[12%] border border-zleb bg-clip-padding
+      font-bold leading-none tabular-nums;
+    background-color: var(--plocica);
+    color: var(--plocica-tekst);
+    font-size: 1em;
+    transition: transform 0.12s ease-out;
+
+    &.na-mestu {
+      background-color: var(--na-mestu);
+      color: var(--na-mestu-tekst);
+    }
+
+    &:focus-visible {
+      z-index: 1;
+      outline-offset: -4px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .poruka {
+    @apply mt-3.5 min-h-[24px];
+
+    &.greska {
+      @apply text-greska;
+    }
+
+    &.pobeda {
+      @apply text-lg font-bold;
+    }
+  }
+}

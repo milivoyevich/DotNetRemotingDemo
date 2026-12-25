@@ -1,0 +1,31 @@
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Remoting.Common", "Remoting.Common\Remoting.Common.csproj", "{6A6ED7EC-A1D5-4E25-9C20-83FF6FAD920A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Remoting.Server", "Remoting.Server\Remoting.Server.csproj", "{F0E47DA8-6ECE-4AD6-96B4-7D4A0E808261}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Remoting.Client", "Remoting.Client\Remoting.Client.csproj", "{9F2579D5-842B-4726-BD4E-CE669B46125F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6A6ED7EC-A1D5-4E25-9C20-83FF6FAD920A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6A6ED7EC-A1D5-4E25-9C20-83FF6FAD920A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6A6ED7EC-A1D5-4E25-9C20-83FF6FAD920A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6A6ED7EC-A1D5-4E25-9C20-83FF6FAD920A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F0E47DA8-6ECE-4AD6-96B4-7D4A0E808261}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F0E47DA8-6ECE-4AD6-96B4-7D4A0E808261}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F0E47DA8-6ECE-4AD6-96B4-7D4A0E808261}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F0E47DA8-6ECE-4AD6-96B4-7D4A0E808261}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9F2579D5-842B-4726-BD4E-CE669B46125F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9F2579D5-842B-4726-BD4E-CE669B46125F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9F2579D5-842B-4726-BD4E-CE669B46125F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9F2579D5-842B-4726-BD4E-CE669B46125F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
